@@ -4,39 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Map — Dynamis Café</title>
+<title>Dynamis map — Dynamis Café</title>
 <link rel="icon" href="img/favicon.png">
 <style>
-/* Shows one map fitted to the screen: the whole map, no scrolling. */
-html, body { margin: 0; height: 100%; }
-body {
-  display: flex; flex-direction: column; overflow: hidden;
-  background: #0b0a0c; color: #ece6da;
-  font: 15px/1.4 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-.bar {
-  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px;
-  padding: 6px 14px; background: #141114; border-bottom: 1px solid rgba(224, 180, 90, 0.28);
-}
-.bar .title { font-weight: 600; margin-right: auto; }
-.bar a { color: #e0b45a; text-decoration: none; }
-.bar a:hover { color: #f4cf7c; text-decoration: underline; }
-.stage { flex: 1 1 auto; position: relative; min-height: 0; }
-.stage img {
-  position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px);
-  object-fit: scale-down; /* shrink to fit the screen, never blow up past real size */
-}
+/* One map, as big as fits the window: the whole map shows with no scrolling,
+   on the same dark background the browser uses for a picture. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0e0e0e; }
+#full { position: fixed; inset: 0; display: block; cursor: zoom-in; }
+#map { display: block; width: 100%; height: 100%; object-fit: scale-down; }
 </style>
 </head>
 <body>
-<div class="bar">
-  <span class="title" id="title">Dynamis map</span>
-  <a id="back" href="index.html#maps">&larr; Back</a>
-  <a id="full" href="index.html#maps" target="_blank" rel="noopener">Full size</a>
-  <a id="dl" href="index.html#maps" download>Download PNG</a>
-</div>
-<div class="stage"><img id="map" alt=""></div>
-<noscript><p style="padding:14px">This page needs JavaScript to show the map. Go <a href="index.html#maps" style="color:#e0b45a">back to the maps</a>.</p></noscript>
+<a id="full" href="index.html#maps" title="Click to see the map at full size"><img id="map" alt=""></a>
+<noscript><p style="color:#ece6da;font-family:Arial,sans-serif;padding:14px">This page needs JavaScript to show the map. Go <a href="index.html#maps" style="color:#e0b45a">back to the maps</a>.</p></noscript>
 <script>
 (function () {
   var zones = {
@@ -49,17 +29,10 @@ body {
   if (!m || !zones.hasOwnProperty(m[1])) { location.replace("index.html#maps"); return; }
   var v = p.get("v") || "";
   if (!/^[0-9a-f]{1,32}$/.test(v)) v = "";
-  var zone = zones[m[1]], src = "maps/" + m[0] + ".png" + (v ? "?v=" + v : "");
-  var label = "Dynamis \u2014 " + zone + " \u00b7 Map " + m[2];
+  var src = "maps/" + m[0] + ".png" + (v ? "?v=" + v : "");
+  var label = "Dynamis \u2014 " + zones[m[1]] + " \u00b7 Map " + m[2];
   document.title = label + " \u2014 Dynamis Caf\u00e9";
-  document.getElementById("title").textContent = label;
-  var back = document.getElementById("back");
-  back.href = "zones/" + m[1] + ".html";
-  back.textContent = "\u2190 Back to " + zone;
   document.getElementById("full").href = src;
-  var dl = document.getElementById("dl");
-  dl.href = src;
-  dl.setAttribute("download", m[0] + ".png");
   var img = document.getElementById("map");
   img.alt = label;
   img.src = src;
